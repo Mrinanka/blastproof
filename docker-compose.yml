@@ -3,7 +3,7 @@ services:
   blastproof-db:
     # Pinned to an exact build (the multi-arch index digest), so the image cannot change underneath
     # us. Dependabot proposes digest bumps weekly (.github/dependabot.yml, D-074).
-    image: pgvector/pgvector:pg18@sha256:2358fcba361ed2233a5ed81b5fe4ca779ccb304120ce531a3bf51c0ed7e2bc11
+    image: pgvector/pgvector:pg18@sha256:63e9cea029fb69c2afb405eadc3e39e40d0619028d7745d203c04fd3352d3f2d
     environment:
       # Superuser used only by the init scripts. The app connects as blastproof_app and
       # migrations as blastproof_owner. Dev-only values.
@@ -30,7 +30,7 @@ services:
   # to match the Neon projects (D-057). Holds company_template (seeded, then locked) and company_main
   # (cloned from it); demo_company/seed.py --target local builds both, not an init script.
   company-db:
-    image: postgres:18@sha256:edb0c08dc33befd0262ab3b5cf1c4f3f8cfd8b09e88c05b45adee29d6761ddb6
+    image: postgres:19@sha256:a3b48114862b375a73475637947e96ac529f8833eb805f85e9b3c7257e5f03e8
     environment:
       # Superuser used by the init scripts, the seed and (step 10) FakeNeonClient. Dev-only values.
       # The default database stays "postgres".
